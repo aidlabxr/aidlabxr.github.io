@@ -274,6 +274,28 @@ const stories = [
 		"contentJapanese": "論文<a href='/projects/mask-balancing'>Mask Balancing: Perception-Driven Dynamic Visibility Enhancement for Occlusion-Capable Optical See-Through Head-Mounted Displays</a>が<strong>TVCG</strong>に採択されました。"
 	},
 	{
+		"slug": "ismar-2025",
+		"category": "Conference",
+		"title": "Hu presents X-Mask at IEEE ISMAR 2025",
+		"ja": "胡がIEEE ISMAR 2025でX-Maskを発表",
+		"label": "IEEE ISMAR 2025",
+		"date": "2025.10",
+		"content": "Hu presented <a href=\"/projects/x-mask\">X-Mask: Improving Soft-Edge Occlusion in Optical See-Through Displays with Cross-Shaped Pinholes</a> at <a href=\"https://www.ieeeismar.net/2025/\">IEEE ISMAR 2025</a> in Daejeon, South Korea.",
+		"contentJapanese": "韓国・大田（テジョン）で開催された<a href=\"https://www.ieeeismar.net/2025/\">IEEE ISMAR 2025</a>で、胡が十字形のピンホールを用いて光学シースルーディスプレイの遮蔽表現を改善する手法「<a href=\"/projects/x-mask\">X-Mask</a>」を発表しました。",
+		"photos": [
+			{
+				"src": "/images/news/ismar-2025-talk.jpg",
+				"caption": "Hu presenting X-Mask at IEEE ISMAR 2025",
+				"ja": "X-Maskを発表する胡"
+			},
+			{
+				"src": "/images/news/ismar-2025-group.jpg",
+				"caption": "With fellow attendees at the ISMAR 2025 photo booth",
+				"ja": "ISMAR 2025のフォトブースで参加者の皆さんと"
+			}
+		]
+	},
+	{
 		"slug": "vr-ipc",
 		"category": "Service",
 		"title": "Hu joins the IEEE VR 2026 program committee",
