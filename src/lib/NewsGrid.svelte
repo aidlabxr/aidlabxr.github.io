@@ -44,7 +44,7 @@
 				{:else if story.cover}
 					<img src={story.cover} alt="" loading="lazy" class:diagram={story.cover.startsWith('/images/projects/') && story.project !== 'varifocal-vac'}
 						class:logo={story.category === 'Service' || story.logo}
-						class:naist={story.slug === 'phd'} class:institute={story.slug === 'graz'} class:party={story.slug === 'farewell-michael'}>
+						class:door={story.slug === 'aid-lab'} class:naist={story.slug === 'phd'} class:institute={story.slug === 'graz'} class:party={story.slug === 'farewell-michael'}>
 				{:else}
 					<strong>{story.label || story.category}</strong>
 				{/if}
@@ -67,6 +67,7 @@
 	button[aria-pressed="true"] { background:#075c67; border-color:#075c67; color:white }
 	button:focus-visible { outline:2px solid #167888; outline-offset:3px }
 	small { font-size:.85em; font-variant-numeric:tabular-nums; opacity:.85 }
+	.door { object-position:center 42%; transform:scale(1.45) }
 	.naist { object-position:30% center }
 	.institute { object-position:center 52%; transform-origin:left center; transform:scale(1.24) }
 	.stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1.35rem }

@@ -227,6 +227,12 @@ const stories = [
 		"contentJapanese": "胡が<a href='https://www.shibaura-it.ac.jp/'>芝浦工業大学</a>助教に着任し，<strong>Augmented Imaging and Displays (AID) Lab</strong>を主宰します。",
 		"photos": [
 			{
+				"src": "/images/news/aid-lab-door.jpg",
+				"portrait": true,
+				"caption": "The sign outside AID Lab, Room 9423-1",
+				"ja": "胡研究室（9423-1室）の室名板"
+			},
+			{
 				"src": "/images/news/omiya.jpg",
 				"caption": "Omiya Campus, Shibaura Institute of Technology",
 				"ja": "芝浦工業大学 大宮キャンパス",
