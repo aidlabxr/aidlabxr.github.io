@@ -1,17 +1,9 @@
 <script>
-	import { principalInvestigator, students, visitingStudents } from '$lib/data/lab.js';
+	import { principalInvestigator, students, alumni } from '$lib/data/lab.js';
 
-	function groupByRole(members) {
-		return members.reduce((groups, member) => {
-			const role = member.role || 'Members';
-			if (!groups[role]) groups[role] = [];
-			groups[role].push(member);
-			return groups;
-		}, {});
-	}
-
-	$: studentGroups = groupByRole(students);
-	$: visitingStudentGroups = groupByRole(visitingStudents);
+	const groups = [...new Set(students.map(student => student.role))].map(role => ({
+		role, members: students.filter(student => student.role === role)
+	}));
 </script>
 
 <svelte:head>
@@ -33,37 +25,39 @@
 	</a>
 </section>
 
-<section class="section">
+<section class="section" id="students">
 	<h2>Students / 学生</h2>
 	{#if students.length > 0}
-		{#each Object.entries(studentGroups) as [role, members]}
-			<h3 class="member-group-heading">{role}</h3>
-			<div class="member-grid">
-				{#each members as student}
-					<div class="member-card">
-						{#if student.photo}
-							<img src={student.photo} alt={student.name}>
-						{:else}
-							<div class="photo-placeholder" aria-hidden="true">
-								{student.name.split(' ').map(part => part[0]).join('')}
+		<div class="student-groups" style:--columns={students.length}>
+			{#each groups as group}
+				<div class="student-group" style:--size={group.members.length}>
+					<h3>{group.role}</h3>
+					{#each group.members as student}
+						<div class="member-card">
+							{#if student.photo}
+								<img src={student.photo} alt={student.name}>
+							{:else}
+								<div class="photo-placeholder" aria-hidden="true">
+									{student.name.split(' ').map(part => part[0]).join('')}
+								</div>
+							{/if}
+							<div>
+								<h4>{student.name}</h4>
+								{#if student.nameJapanese}
+									<p class="member-japanese-name">{student.nameJapanese}</p>
+								{/if}
+								{#if student.topic}
+									<p class="member-topic">{student.topic}</p>
+								{/if}
+								{#if student.topicJapanese}
+									<p class="member-topic-japanese">{student.topicJapanese}</p>
+								{/if}
 							</div>
-						{/if}
-						<div>
-							<h4>{student.name}</h4>
-							{#if student.nameJapanese}
-								<p class="member-japanese-name">{student.nameJapanese}</p>
-							{/if}
-							{#if student.topic}
-								<p class="member-topic">{student.topic}</p>
-							{/if}
-							{#if student.topicJapanese}
-								<p class="member-topic-japanese">{student.topicJapanese}</p>
-							{/if}
 						</div>
-					</div>
-				{/each}
-			</div>
-		{/each}
+					{/each}
+				</div>
+			{/each}
+		</div>
 	{:else}
 		<p class="empty-note">
 			Student members will be added soon.<br>
@@ -73,11 +67,9 @@
 </section>
 
 <section class="section">
-	<h2>Visiting Students / 訪問学生</h2>
-	{#each Object.entries(visitingStudentGroups) as [role, members]}
-		<h3 class="member-group-heading">{role}</h3>
-		<div class="member-grid">
-			{#each members as student}
+	<h2>Alumni / 研究室出身者</h2>
+	<div class="member-grid">
+		{#each alumni as student}
 				<div class="member-card">
 					{#if student.photo}
 						<img src={student.photo} alt={student.name}>
@@ -89,6 +81,7 @@
 					<div>
 						<h4>{student.name}</h4>
 						<p>
+							{student.period}<br>
 							<a class="affiliation-link" href={student.link} target="_blank" rel="noopener noreferrer">
 								{student.affiliation}
 							</a>
@@ -97,7 +90,6 @@
 				</div>
 			{/each}
 		</div>
-	{/each}
 </section>
 
 <style>
@@ -149,11 +141,30 @@
 		max-width: 280px;
 	}
 
-	.member-group-heading {
-		color: var(--teal);
-		font-size: 1.28rem;
-		margin: 1.15rem 0 0.65rem;
-		font-weight: 700;
+	.student-groups {
+		display: grid;
+		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+		gap: 1.2rem;
+	}
+
+	.student-group {
+		grid-column: span var(--size);
+		display: grid;
+		grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+		grid-template-rows: auto 1fr;
+		column-gap: 1.2rem;
+	}
+
+	.student-group h3 { grid-column: 1 / -1; }
+
+	@media (max-width: 800px) {
+		.student-groups { display: block; }
+		.student-group { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); row-gap: .7rem; }
+		.student-group:only-child, .student-group:last-child { max-width: calc(var(--size) * 400px); }
+	}
+
+	@media (max-width: 550px) {
+		.student-group, .student-group:last-child { grid-template-columns: 1fr; max-width: none; }
 	}
 
 	.member-card h4 {

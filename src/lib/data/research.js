@@ -1,5 +1,8 @@
 // BibTeX自动生成函数
-function generateBibtex(item, customFields = {}) {
+/**
+ * @param {{title?:string, authors?:{name:string}[], venue?:string, year?:number, venueFull?:string, bibtexCustom?:Record<string,string|undefined>}} item
+ */
+function generateBibtex(item, customFields = item.bibtexCustom || {}) {
 	const {
 		title = 'Untitled',
 		authors = [{ name: 'Unknown Author' }],
@@ -11,7 +14,7 @@ function generateBibtex(item, customFields = {}) {
 	// 生成BibTeX key (第一作者姓氏 + 年份 + 标题关键词)
 	const firstAuthor = authors[0] || { name: 'Unknown Author' };
 	const firstAuthorName = firstAuthor.name || 'Unknown Author';
-	const lastName = firstAuthorName.split(' ').pop().toLowerCase();
+	const lastName = (firstAuthorName.trim().split(/\s+/).pop() || 'unknown').toLowerCase();
 	const titleWords = title.split(' ').slice(0, 2).map(word => 
 		word.replace(/[^\w]/g, '').toLowerCase()
 	);
@@ -63,7 +66,8 @@ function generateBibtex(item, customFields = {}) {
 	// 添加自定义字段 - 所有自定义参数都优先
 	if (customFields.volume) bibtexEntry += `,\n\tvolume={${customFields.volume}}`;
 	if (customFields.number) bibtexEntry += `,\n\tnumber={${customFields.number}}`;
-	if (customFields.pages) bibtexEntry += `,\n\tpages={${customFields.pages}}`;
+	const pages = customFields.articleNumber || customFields.pages;
+	if (pages) bibtexEntry += `,\n\tpages={${pages}}`;
 	if (customFields.doi) bibtexEntry += `,\n\tdoi={${customFields.doi}}`;
 	if (customFields.url) bibtexEntry += `,\n\turl={${customFields.url}}`;
 	if (customFields.issn) bibtexEntry += `,\n\tissn={${customFields.issn}}`;
@@ -78,11 +82,12 @@ export const research = [
 		// 基本信息
 		id: "varifocal-vac",
 		type: "project",
-		year: 2026,
+		year: 2027,
 		
 		// 发表信息
 		title: "Varifocal Displays Reduce the Impact of the Vergence-Accommodation Conflict on 3D Pointing Performance in Augmented Reality Systems",
 		venue: "Virtual Reality",
+		onlineDate: "28 August 2026",
 		venueFull: "<strong>Virtual Reality</strong>",
 		status: "Published",
 		
@@ -129,16 +134,16 @@ export const research = [
 		
 		bibtexCustom: {
 			journal: "Virtual Reality",
-		// 	volume: "81",
-		// 	pages: "102611",
-			year: "2026",
-			doi: "https://doi.org/10.1007/s10055-026-01473-5",
+			volume: "31",
+			articleNumber: "8",
+			year: "2027",
+			doi: "10.1007/s10055-026-01473-5",
 			url: "https://doi.org/10.1007/s10055-026-01473-5",
 			publisher: "Springer"
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -192,8 +197,16 @@ export const research = [
 			preprint: "/papers/Zhang_IEEE_VR_2026_TVCG_MaskBalancing.pdf"
 		},
 
+		bibtexCustom: {
+			journal: "IEEE Transactions on Visualization and Computer Graphics",
+			volume: "32",
+			number: "5",
+			pages: "3465-3474",
+			doi: "10.1109/TVCG.2026.3679903"
+		},
+
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -250,19 +263,20 @@ export const research = [
 		
 		// BibTeX自定义参数（可选）
 		bibtexCustom: {
+			booktitle: "2025 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)",
 			pages: "677-686",
 			doi: "10.1109/ISMAR67309.2025.00077"
 		},
 		
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
 		// 基本信息
 		id: "soft-edge-occlusion",
 		type: "project",
-		year: 2024,
+		year: 2025,
 		
 		// 发表信息
 		title: "Perception-Driven Soft-Edge Occlusion for Optical See-Through Head-Mounted Displays",
@@ -313,16 +327,16 @@ export const research = [
             // video: "/media/videos/soft-edge-occlusion.mp4" // 视频文件太大，暂时注释
 		},
 		
-        bibtexCustom: {
-            year:"2025",
-            volume:"31",
-            number:"9",
-            pages:"5259-5274",
-            doi:"10.1109/TVCG.2024.3444287"
+		bibtexCustom: {
+			journal: "IEEE Transactions on Visualization and Computer Graphics",
+			volume: "31",
+			number: "9",
+			pages: "5259-5274",
+			doi: "10.1109/TVCG.2024.3444287"
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
@@ -381,14 +395,14 @@ export const research = [
 		bibtexCustom: {
 			journal: "Displays",
 			volume: "81",
-			pages: "102611",
+			articleNumber: "102611",
 			year: "2024",
 			issn: "0141-9382",
-			doi: "https://doi.org/10.1016/j.displa.2023.102611",
+			doi: "10.1016/j.displa.2023.102611",
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
@@ -420,7 +434,7 @@ export const research = [
 		},
 		
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
@@ -452,7 +466,7 @@ export const research = [
 		},
 		
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
@@ -484,7 +498,7 @@ export const research = [
 		},
 		
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
@@ -515,7 +529,7 @@ export const research = [
 		},
 		
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 	
 	{
@@ -549,7 +563,7 @@ export const research = [
 		},
 		
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -570,6 +584,8 @@ export const research = [
 			{ name: "Xiaodan Hu", affiliation: "TU Graz", initials: "XH", photo: "/images/authors/xiaodan-hu.jpg" },
 			{ name: "Yan Zhang", affiliation: "Shanghai Jiao Tong University", initials: "YZ", photo: "/images/authors/yan-zhang.jpg" },
 			{ name: "Monica Perusquía-Hernández", affiliation: "NAIST", initials: "MP", photo: "/images/authors/monica-perusquia.jpg" },
+			{ name: "Yutaro Hirao", initials: "YH" },
+			{ name: "Hideaki Uchiyama", initials: "HU" },
 			{ name: "Kiyoshi Kiyokawa", affiliation: "NAIST", initials: "KK", photo: "/images/authors/kiyoshi-kiyokawa.jpg" }
 		],
 
@@ -584,7 +600,7 @@ export const research = [
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -619,7 +635,7 @@ export const research = [
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -654,7 +670,7 @@ export const research = [
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -686,7 +702,7 @@ export const research = [
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	},
 
 	{
@@ -707,6 +723,7 @@ export const research = [
 			{ name: "Xiaodan Hu", affiliation: "NAIST", initials: "XH", photo: "/images/authors/xiaodan-hu.jpg" },
 			{ name: "Yan Zhang", affiliation: "Shanghai Jiao Tong University", initials: "YZ", photo: "/images/authors/yan-zhang.jpg" },
 			{ name: "Naoya Isoyama", affiliation: "Otsuma Women's University", initials: "NI", photo: "/images/authors/naoya-isoyama.jpg" },
+			{ name: "Nobuchika Sakata", initials: "NS" },
 			{ name: "Kiyoshi Kiyokawa", affiliation: "NAIST", initials: "KK", photo: "/images/authors/kiyoshi-kiyokawa.jpg" }
 		],
 
@@ -721,9 +738,21 @@ export const research = [
 		},
 
 		// BibTeX - 自动生成，支持自定义参数
-		get bibtex() { return generateBibtex(this, this.bibtexCustom || {}); }
+		get bibtex() { return generateBibtex(this); }
 	}
 ];
+
+/** @param {typeof research[number]} item */
+export function publicationDetails(item) {
+	if (item.type !== 'project' || !item.bibtexCustom) return '';
+	const { volume, number, pages, articleNumber } = item.bibtexCustom;
+	return [
+		volume && 'Vol. ' + volume,
+		number && 'No. ' + number,
+		articleNumber && 'Article ' + articleNumber,
+		pages && 'pp. ' + pages.replace(/-+/g, '–')
+	].filter(Boolean).join(', ');
+}
 
 // 导出分离的数据集
 export const projects = research.filter(item => item.type === "project");

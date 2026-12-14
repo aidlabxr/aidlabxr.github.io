@@ -1,4 +1,5 @@
 <script>
+	import ResourceLink from '$lib/ResourceLink.svelte';
 	import { projects } from '$lib/data/research.js';
 </script>
 
@@ -27,36 +28,8 @@
 				</div>
 				<div class="project-links">
 					{#each Object.entries(project.links) as [type, url]}
-						{#if type === 'project'}
-							<!-- 不再显示View Details按钮 -->
-						{:else if type === 'preprint'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-file-pdf"></i> Preprint
-							</a>
-						{:else if type === 'slides'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-file-powerpoint"></i> Slides
-							</a>
-						{:else if type === 'video'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-play"></i> Video
-							</a>
-						{:else if type === 'journal'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-book"></i> Journal
-							</a>
-						{:else if type === 'conference'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-external-link-alt"></i> Conference
-							</a>
-						{:else if type === 'ieee'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-external-link-alt"></i> IEEE Xplore
-							</a>
-						{:else if type === 'arxiv'}
-							<a href={url} class="project-link" target="_blank" rel="noopener noreferrer">
-								<i class="fas fa-file-pdf"></i> arXiv
-							</a>
+						{#if url && type !== 'project'}
+							<ResourceLink {type} href={url} variant="card" />
 						{/if}
 					{/each}
 				</div>
@@ -151,34 +124,10 @@
 
 	.project-links {
 		display: flex;
-		gap: 1rem;
+		gap: .5rem;
 		flex-wrap: wrap;
 		margin-top: auto;
-		align-items: flex-end;
-	}
-
-	.project-link {
-		color: var(--dark-blue);
-		text-decoration: none;
-		font-size: 0.8rem;
-		transition: all 0.3s ease;
-		display: inline-flex;
 		align-items: center;
-		/* justify-content: center; */
-		gap: 0.3rem;
-		padding: 0.2rem 0.5rem;
-		border-radius: 15px;
-		border: 1px solid var(--mint);
-		white-space: nowrap;
-	}
-
-	.project-link:hover {
-		background: var(--light-mint);
-		color: var(--primary-blue);
-	}
-
-	.project-link i {
-		font-size: 0.8rem;
 	}
 
 	/* 可点击的标题和图片链接样式 */

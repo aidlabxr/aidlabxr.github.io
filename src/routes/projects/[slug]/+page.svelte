@@ -1,6 +1,7 @@
 <script lang="ts">
+	import ResourceLink from '$lib/ResourceLink.svelte';
 	import { page } from '$app/stores';
-	import { projects } from '$lib/data/research.js';
+	import { projects, publicationDetails } from '$lib/data/research.js';
 	
 	// 获取当前项目的slug
 	const slug = $page.params.slug;
@@ -22,20 +23,6 @@
 		});
 	}
 	
-	// 获取链接图标
-	function getLinkIcon(type: string) {
-		switch (type) {
-			case 'conference': return 'fas fa-external-link-alt';
-			case 'journal': return 'fas fa-book';
-			case 'ieee': return 'fas fa-external-link-alt';
-			case 'preprint': return 'fas fa-file-pdf';
-			case 'project': return 'fas fa-project-diagram';
-			case 'slides': return 'fas fa-file-powerpoint';
-			case 'video': return 'fas fa-play';
-			case 'arxiv': return 'fas fa-file-pdf';
-			default: return 'fas fa-external-link-alt';
-		}
-	}
 </script>
 
 <svelte:head>
@@ -70,31 +57,15 @@
 
 			<div class="publication-info">
 				<h3>{project.venue}</h3>
-				<p><strong>{project.year}</strong> | {@html project.status}</p>
+				<p>
+					<strong>{project.year}</strong> · {publicationDetails(project)} · {@html project.status}
+					{#if project.onlineDate} · Online {project.onlineDate}{/if}
+				</p>
 				
 				<div class="publication-links">
 					{#each Object.entries(project.links) as [type, url]}
-						{#if type !== 'project'}
-							<a href={url} class="pub-link" target="_blank" rel="noopener noreferrer">
-								<i class={getLinkIcon(type)}></i> 
-								{#if type === 'preprint'}
-									Preprint
-								{:else if type === 'ieee'}
-									IEEE Xplore
-								{:else if type === 'conference'}
-									Conference
-								{:else if type === 'journal'}
-									Journal
-								{:else if type === 'slides'}
-									Slides
-								{:else if type === 'video'}
-									Video
-								{:else if type === 'arxiv'}
-									arXiv
-								{:else}
-									{type.charAt(0).toUpperCase() + type.slice(1)}
-								{/if}
-							</a>
+						{#if url && type !== 'project'}
+							<ResourceLink {type} href={url} variant="detail" />
 						{/if}
 					{/each}
 				</div>
@@ -138,7 +109,7 @@
 				{/if}
 
 				<!-- Methodology -->
-				{#if project.project.details?.methodology}
+				{#if project.project.details && 'methodology' in project.project.details && project.project.details.methodology}
 					<div class="abstract">
 						<h2>Methodology / 手法</h2>
 						<p>{project.project.details.methodology}</p>
@@ -146,7 +117,7 @@
 				{/if}
 
 				<!-- Results -->
-				{#if project.project.details?.results}
+				{#if project.project.details && 'results' in project.project.details && project.project.details.results}
 					<div class="abstract">
 						<h2>Results / 結果</h2>
 						<p>{project.project.details.results}</p>
@@ -265,25 +236,6 @@
 		gap: 1rem;
 		margin-top: 1rem;
 		flex-wrap: wrap;
-	}
-
-	.pub-link {
-		background: white;
-		padding: 0.5rem 1rem;
-		border-radius: 20px;
-		text-decoration: none;
-		color: var(--primary-blue);
-		border: 2px solid var(--mint);
-		font-weight: 600;
-		transition: all 0.3s ease;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.pub-link:hover {
-		background: var(--mint);
-		color: white;
 	}
 
 	/* Project Content */

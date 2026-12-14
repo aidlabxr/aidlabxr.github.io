@@ -1,6 +1,6 @@
 <script>
 	import { lab } from '$lib/data/lab.js';
-	import { news } from '$lib/data/news.js';
+	import NewsGrid from '$lib/NewsGrid.svelte';
 </script>
 
 <svelte:head>
@@ -21,26 +21,16 @@
 				</div>
 			</div>
 		</div>
+		<h2 class="motto">Designing displays. Augmenting vision. Understanding how we see.</h2>
+		<p lang="ja" class="motto-ja">ディスプレイを設計する。視覚を拡張する。見え方の仕組みを探る。</p>
 		<p class="hero-text">{lab.description}</p>
-		<p class="hero-text hero-text-jp">{lab.descriptionJapanese}</p>
+		<p lang="ja" class="hero-text hero-text-jp">{lab.descriptionJapanese}</p>
 	</div>
 </section>
 
-<section class="section">
+<section class="section" id="news">
 	<h2>Latest News / 最新ニュース</h2>
-	<div class="news-scroll-container">
-		{#each news as item}
-			<div class="news-item">
-				<span class="news-date">{item.date}</span>
-				<div class="news-content">
-					{@html item.content}
-					{#if item.contentJapanese}
-						<div class="news-content-jp">{@html item.contentJapanese}</div>
-					{/if}
-				</div>
-			</div>
-		{/each}
-	</div>
+	<NewsGrid />
 </section>
 
 <section class="contact-panel" aria-label="Address and contact">
@@ -55,6 +45,8 @@
 </section>
 
 <style>
+	.motto { color:var(--primary-blue); font-size:clamp(1.2rem,2.3vw,1.55rem); line-height:1.35; text-wrap:balance }
+	.motto-ja { color:var(--dark-blue); margin:.25rem 0 1rem }
 	.lab-hero {
 		margin: 2rem 0 2.5rem;
 		padding: 2.8rem 0 2.2rem;
@@ -134,56 +126,6 @@
 		line-height: 1.7;
 	}
 
-	.news-scroll-container {
-		max-height: 420px;
-		overflow-y: auto;
-		border: 1px solid var(--border-color);
-		border-radius: 8px;
-		padding: 1rem;
-		background: white;
-	}
-
-	.news-item {
-		display: flex;
-		gap: 1rem;
-		margin: 0.8rem 0;
-		padding: 0.5rem 0;
-		border-bottom: 1px solid #f0f0f0;
-	}
-
-	.news-date {
-		font-weight: 600;
-		color: var(--dark-blue);
-		min-width: 80px;
-		font-size: 0.9rem;
-	}
-
-	.news-content {
-		flex: 1;
-		font-size: 0.95rem;
-	}
-
-	.news-content-jp {
-		margin-top: 0.25rem;
-		color: var(--text-color);
-		font-size: 0.88rem;
-		line-height: 1.55;
-	}
-
-	.news-content :global(strong) {
-		font-weight: 600;
-		color: var(--teal);
-	}
-
-	.news-content :global(a) {
-		color: var(--dark-blue);
-		text-decoration: none;
-	}
-
-	.news-content :global(a:hover) {
-		color: var(--teal);
-		text-decoration: underline;
-	}
 
 	.contact-panel a {
 		color: var(--dark-blue);
@@ -237,15 +179,13 @@
 			white-space: normal;
 		}
 
-		.news-item,
+		
 		.contact-panel {
 			grid-template-columns: 1fr;
 			flex-direction: column;
 			align-items: flex-start;
 		}
 
-		.news-date {
-			min-width: auto;
-		}
+		
 	}
 </style>

@@ -11,6 +11,7 @@
 
 	$: currentPath = $page.url.pathname;
 
+	/** @param {string} href */
 	function isActive(href) {
 		return href === '/' ? currentPath === href : currentPath.startsWith(href);
 	}

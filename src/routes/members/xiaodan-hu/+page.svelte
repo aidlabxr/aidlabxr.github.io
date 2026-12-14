@@ -76,9 +76,13 @@
 <section class="section">
 	<h2>Academic Service / 学会活動</h2>
 	
-	<h3 class="service-subsection">Organizing Committee / 運営委員</h3>
+	{#each [
+		{ title: "Organizing Committee / 運営委員", items: academicService.organizingCommittee },
+		{ title: "Program Committee / プログラム委員", items: academicService.programCommittee }
+	] as group}
+	<h3 class="service-subsection">{group.title}</h3>
 	<div class="service-list">
-		{#each academicService.organizingCommittee as item}
+		{#each group.items as item}
 			<div class="service-item">
 				<span class="service-year service-role">{item.role}</span>
 				<div class="service-content">
@@ -91,6 +95,8 @@
 			</div>
 		{/each}
 	</div>
+
+	{/each}
 
 	<h3 class="service-subsection">Reviewer / 査読</h3>
 	<div class="service-list">

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { publications } from '$lib/data/research.js';
+	import ResourceLink from '$lib/ResourceLink.svelte';
+	import { publications, publicationDetails } from '$lib/data/research.js';
 	
 	// Group publications by year
 	const publicationsByYear = publications.reduce((acc, pub) => {
@@ -12,7 +13,8 @@
 	
 	const sortedYears = Object.keys(publicationsByYear).sort((a, b) => Number(b) - Number(a));
 
-	function getPaperType(pub) {
+	type Publication = (typeof publications)[number] & { paperType?: string };
+	function getPaperType(pub: Publication) {
 		if (pub.paperType) return pub.paperType;
 
 		const text = `${pub.venue ?? ''} ${pub.venueFull ?? ''}`.toLowerCase();
@@ -46,13 +48,10 @@
 		return 'Journal Paper';
 	}
 
-	function paperTypeClass(pub) {
+	function paperTypeClass(pub: Publication) {
 		return getPaperType(pub).toLowerCase().replace(/\s+/g, '-');
 	}
 
-	function cleanVenue(venue) {
-		return venue;
-	}
 </script>
 
 <svelte:head>
@@ -79,7 +78,9 @@
 				<div class="pub-venue">
 					<div class="venue-with-type">
 						<span class={`paper-type ${paperTypeClass(pub)}`}>{getPaperType(pub)}</span>
-						<span class="venue-name">{@html cleanVenue(pub.venueFull)}
+						<span class="venue-name">{@html pub.venueFull}
+							 {#if publicationDetails(pub)} · {publicationDetails(pub)}{/if}
+							 {#if pub.onlineDate} · Online {pub.onlineDate}{/if}
 							 {#if pub.status?.toLowerCase().includes('to appear')}
 							 {@html pub.status}
 							 {/if}
@@ -87,38 +88,8 @@
 					</div>
 					<div class="pub-links-inline">
 						{#each Object.entries(pub.links ?? {}) as [type, url]}
-							{#if type === 'conference'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									Conference <i class="fas fa-external-link-alt"></i>
-								</a>
-							{:else if type === 'journal'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									Journal <i class="fas fa-book"></i>
-								</a>
-							{:else if type === 'ieee'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									IEEE Xplore <i class="fas fa-external-link-alt"></i>
-								</a>
-							{:else if type === 'preprint'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									Preprint <i class="fas fa-file-pdf"></i>
-								</a>
-							{:else if type === 'slides'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									Slides <i class="fas fa-file-powerpoint"></i>
-								</a>
-							{:else if type === 'video'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									Video <i class="fas fa-play"></i>
-								</a>
-							{:else if type === 'arxiv'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									arXiv <i class="fas fa-file-pdf"></i>
-								</a>
-							{:else if type === 'project'}
-								<a href={url} class="pub-link-inline" target="_blank" rel="noopener noreferrer">
-									Project <i class="fas fa-project-diagram"></i>
-								</a>
+							{#if url}
+								<ResourceLink {type} href={url} variant="inline" />
 							{/if}
 						{/each}
 					</div>
@@ -270,23 +241,6 @@
 		flex-wrap: wrap;
 	}
 
-	.pub-link-inline {
-		color: var(--dark-blue);
-		text-decoration: none;
-		font-size: 0.86rem;
-		transition: all 0.3s ease;
-		margin-left: 0.25rem;
-		white-space: nowrap;
-	}
-
-	.pub-link-inline:hover {
-		color: var(--primary-blue);
-	}
-
-	.pub-link-inline i {
-		margin-right: 0.2rem;
-	}
-
 	.pub-venue :global(strong) {
 		color: var(--primary-blue);
 		font-weight: 700;
@@ -336,8 +290,5 @@
 			gap: 0.25rem;
 		}
 
-		.pub-link-inline {
-			margin-left: 0;
-		}
 	}
 </style>
