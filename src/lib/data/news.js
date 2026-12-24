@@ -30,6 +30,23 @@ export function newsCategory(category) {
 /** @type {Story[]} */
 const stories = [
 	{
+		"slug": "shohei-mori-visit",
+		"date": "2026.12.23",
+		"category": "Lab",
+		"title": "Dr. Shohei Mori from the University of Stuttgart visits Shibaura",
+		"ja": "シュトゥットガルト大学の森尚平先生が芝浦工業大学を訪問",
+		"label": "Invited Talk",
+		"content": "We welcomed <a href=\"https://mugichoko445.github.io/\">Dr. Shohei Mori</a> from the University of Stuttgart to Shibaura Institute of Technology for an invited visit.<br><br>Dr. Mori leads a research group at the University of Stuttgart’s Visualization Research Center (VISUS). His research focuses on human-centered 3D vision for XR, exploring how to capture real-world environments and use them in immersive experiences. He and Hu previously worked together as colleagues at TU Graz.<br><br>During his visit, Dr. Mori gave a talk to students from VR- and HCI-related laboratories in the Media Course. He shared insights into XR research in Europe and introduced work from the past two years, offering students an opportunity to learn about new ideas and perspectives in the field.<br><br>After the talk, members of the participating laboratories also presented their research and demonstrations to Dr. Mori, creating an opportunity to exchange ideas and discuss ongoing work.",
+		"contentJapanese": "シュトゥットガルト大学の<a href=\"https://mugichoko445.github.io/\">森尚平先生</a>を芝浦工業大学にお招きしました。<br><br>森先生は、シュトゥットガルト大学のVisualization Research Center（VISUS）で研究グループを率いています。人間中心のXRのための3Dビジョンを専門とし、現実世界を捉え、没入型体験に活用するための研究に取り組まれています。胡とは、グラーツ工科大学で共に研究に携わった元同僚です。<br><br>今回の訪問では、メディアコースのVR・HCIに関連する研究室の学生に向けてご講演いただきました。ヨーロッパにおけるXR研究の様子や、この2年ほどの研究成果をご紹介いただき、学生にとって、この分野の新しいアイデアや視点に触れる貴重な機会となりました。<br><br>講演後には、参加した研究室のメンバーがそれぞれの研究やデモを森先生に紹介し、研究について意見交換を行いました。",
+		"photos": [
+			{
+				"src": "/images/news/1000017104.jpg",
+				"caption": "Dr. Shohei Mori and Hu at Shibaura Institute of Technology",
+				"ja": "芝浦工業大学にて森尚平先生と胡"
+			}
+		]
+	},
+	{
 		"slug": "vrst-2026",
 		"date": "2026.11.16–18",
 		"category": "Conference",
